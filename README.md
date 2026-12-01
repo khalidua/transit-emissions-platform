@@ -28,3 +28,15 @@ Then open `notebooks/phase1.1/ai1_phase1_1_checks.ipynb` (set `NAME`) for the cl
   twice (conflicting times; almost all on 2024-12-09), missing actual time, non-positive time, no distance,
   shorter than 100 m, observed speed outside 2–80 km/h.
 - **Report:** `docs/A1_phase1_1.md`.
+
+## AI 1 — Proof of concept: baselines and a first speed model (5-route sample)
+
+```bash
+pip install lightgbm nbconvert
+python -m src.ai1.poc        # B0/B1/B2 baselines + LightGBM quantile model; train 2022–Jun 2024, val Jul–Dec 2024, test 2025
+```
+
+Results go to `data/interim/ai1_poc/segments_sample5/`; the demo notebook `notebooks/poc/ai1_poc.ipynb` reads them.
+Test 2025: timetable 85.7 s MAE per segment trip, historical travel-time lookup 64.0 s, LightGBM 62.4 s (−27%);
+the 10th–90th range holds 81% of real trips. Report: `docs/A1_poc.md`. On a machine with little free RAM, run it
+under a cap: `systemd-run --user --scope -p MemoryMax=3G -p MemorySwapMax=0 venv/bin/python -m src.ai1.poc`.
