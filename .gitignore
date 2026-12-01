@@ -1,3 +1,5 @@
 venv/
 docs/
 data/
+__pycache__/
+*.pyc

@@ -1,2 +1,30 @@
 # transit-emissions-platform
 A web-based transportation analytics and decision-support platform for estimating public transit emissions using GTFS data, comparing fleet scenarios, and supporting sustainable mobility planning.
+
+## AI 1 — Phase 1.1: the segment table
+
+One row per MBTA bus trip per timepoint-to-timepoint segment, with scheduled and observed run time, road
+distance along the GTFS shape, speeds and flags. Built from `data/raw/` (never edited) into
+`data/interim/ai1_phase1_1/` (one Parquet per month; raw-file SHA-256 hashes in the Parquet metadata).
+
+```bash
+python -m src.ai1.gtfs download          # MBTA GTFS archive feeds (one per service rating first, then all 424)
+python -m src.ai1.segments --sample      # proof of concept: routes 1, 28, 39, 66, 111, all months
+python -m src.ai1.segments               # all routes, all months (skips months already built; --force rebuilds)
+python -m pytest tests/                  # unit tests (projection on loop routes, midnight, feed lookup)
+```
+
+Then open `notebooks/phase1.1/ai1_phase1_1_checks.ipynb` (set `NAME`) for the cleaning funnel and quality checks.
+
+- **Feed per date**: each service date uses the GTFS feed valid that day. If it has not been downloaded yet, the
+  nearest feed in time is used and `feed_exact = False`; rebuild with `--force` once all feeds are on disk.
+- **Distances**: timepoint stops are projected in order onto the shape of the GTFS trips that serve them
+  (correct on loop routes). `dist_method` records how a distance was found.
+- **Timepoints not in GTFS** (Tobin Bridge, Ted Williams Tunnel, stop ids that changed) are dropped and their
+  neighbouring segments merged (`merged_tps`).
+- **Renamed timepoints** (`dudly` → `nubn`, …) are mapped to their current name with
+  `src/ai1/timepoint_aliases.csv` (regenerate: `python -m src.ai1.mbta`), so `segment_id` stays stable over time.
+- **Cleaning** (each rule logged in `cleaning_log.parquet`): trips that list the same stop at the same scheduled time
+  twice (conflicting times; almost all on 2024-12-09), missing actual time, non-positive time, no distance,
+  shorter than 100 m, observed speed outside 2–80 km/h.
+- **Report:** `docs/A1_phase1_1.md`.
