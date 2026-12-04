@@ -29,6 +29,18 @@ Then open `notebooks/phase1.1/ai1_phase1_1_checks.ipynb` (set `NAME`) for the cl
   shorter than 100 m, observed speed outside 2–80 km/h.
 - **Report:** `docs/A1_phase1_1.md`.
 
+## AI 1 — Phase 2.0: success criteria (frozen before training)
+
+`src/ai1/eval_spec.json` fixes the split (train 2022–Jun 2024, validation Jul–Dec 2024, test 2025 scored once), the 29
+held-out routes for the no-history test, the baselines (B0 timetable, B1 time, B1 ratio, B2), the metrics
+(`src/ai1/metrics.py`), the reporting groups and the targets (e.g. ≥ 10% lower MAE than B1 time). Phase 2 code reads
+its settings from this file; `load_spec()` refuses an edited spec (SHA-256 fingerprint). Report:
+`docs/A1_phase2_0_success_criteria.md`.
+
+```bash
+python -m src.ai1.eval_spec        # rebuild the spec (refuses to overwrite a frozen spec with different content)
+```
+
 ## AI 1 — Phase 1.2: features
 
 ```bash
