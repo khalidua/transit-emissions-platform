@@ -1,5 +1,12 @@
 venv/
-docs/
+# docs: only the AI phase reports and their figures are shared;
+# SRS drafts, templates, university submissions and presentations stay local
+docs/*
+!docs/A1_*.md
+!docs/A2_*.md
+!docs/ai1_*_explained.md
+!docs/figures/
+docs/figures/impact_*
 data/
 __pycache__/
 *.pyc
