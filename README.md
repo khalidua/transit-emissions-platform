@@ -29,6 +29,22 @@ Then open `notebooks/phase1.1/ai1_phase1_1_checks.ipynb` (set `NAME`) for the cl
   shorter than 100 m, observed speed outside 2–80 km/h.
 - **Report:** `docs/A1_phase1_1.md`.
 
+## AI 1 — Phase 1.2: features
+
+```bash
+pip install holidays osmium scipy
+python -m src.ai1.weather              # Logan airport hourly weather (IEM archive of the METAR reports)
+# OpenStreetMap: put massachusetts-YYYYMMDD.osm.pbf (download.geofabrik.de) in data/raw/osm/
+python -m src.ai1.osm_features         # road features per segment id (OSM)          [--sample for 5 routes]
+python -m src.ai1.features             # feature table -> data/features/ai1/segments/ [--sample]
+python -m src.ai1.feature_check        # ablation on the 5-route sample
+```
+
+Groups: calendar (holidays, school days, Marathon), weather (hourly), segment (stops, route type), road (OSM road
+class, lanes, speed limit, bus lanes, signals), recent behaviour (same segment over the previous 28 / 7 days, only days
+before the trip). Sample, test 2025: 56.5 s MAE per segment trip, −34% vs the timetable, −12% vs the historical
+travel-time lookup. Report: `docs/A1_phase1_2.md`.
+
 ## AI 1 — Proof of concept: baselines and a first speed model (5-route sample)
 
 ```bash
