@@ -1,0 +1,173 @@
+{
+ "version": "1.0",
+ "frozen_on": "2026-12-05",
+ "target": "yearly tailpipe CO2 (t) of an agency's bus service (modes MB + RB) from NTD reported fuel (panel column co2_t, Phase 4.1)",
+ "windows": {
+  "practice": {
+   "1": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021
+   ],
+   "2": [
+    2017,
+    2018,
+    2019,
+    2020
+   ],
+   "3": [
+    2017,
+    2018,
+    2019
+   ]
+  },
+  "test": {
+   "1": [
+    2022,
+    2023,
+    2024
+   ],
+   "2": [
+    2021,
+    2022,
+    2023
+   ],
+   "3": [
+    2020,
+    2021,
+    2022
+   ]
+  },
+  "rule": "rolling origin: a forecast made at origin T may use only panel rows with report_year <= T",
+  "practice_use": "choose the model, features and settings; targets 2018–2022",
+  "test_use": "target years 2023–2025, scored once with the configuration frozen after practice; the chosen configuration is refitted at each test origin on all years <= T",
+  "covid": "target years 2020 and 2021 occur only in practice windows; they are reported with a flag and do not count for model selection"
+ },
+ "scored_rows": {
+  "rule": "agency-year (agency, origin T, horizon h) is scored when: the origin row and the target row are usable (Phase 4.1 cleaning), both lie in the same series segment (no gap, merger or reporting change between them), the agency has >= 3 usable years in T-4..T in that segment, and target CO2 > 0",
+  "history_years": 5,
+  "min_history": 3,
+  "same_rows_for_all_methods": true,
+  "code": "src/ai2/backtest.py: eligible()"
+ },
+ "baselines": {
+  "N0": "CO2 of the origin year (same as last year)",
+  "N1": "ordinary least-squares straight line of CO2 on year over the usable years T-4..T of the segment, evaluated at T + h, floored at 0",
+  "N2": "straight line of revenue miles x straight line of CO2 per revenue mile (same years), each floored at 0",
+  "best_baseline": "for each horizon, the baseline with the lowest cMAPE on the same test rows",
+  "code": "src/ai2/backtest.py: baselines()"
+ },
+ "metrics": {
+  "cMAPE": "primary: mean over scored rows of min(|forecast - actual| / actual, 1.0)",
+  "why_capped": "fleets converting to battery-electric approach 0 t CO2; one such row can reach 20,000% error, and in practice the top 1% of rows made 57% of the uncapped MAPE",
+  "MAPE": "uncapped mean absolute % error (reported, as in the SRS wording)",
+  "median_APE": "median absolute % error",
+  "WAPE": "sum |forecast - actual| / sum actual (weights large agencies)",
+  "MAE_t": "mean absolute error in tonnes",
+  "total_error": "sum forecast / sum actual - 1 over the scored rows (national-total check)",
+  "coverage_80": "share of scored rows with p10 <= actual <= p90",
+  "improvement": "cMAPE_model / cMAPE_baseline - 1 (negative = better)",
+  "significance": "bootstrap over agencies (1,000 resamples, seed 20261205; an agency's rows move together): the 95% interval of the improvement must lie entirely below 0"
+ },
+ "groups": {
+  "size_class": "active buses at the origin: 10-50, 51-250, >250",
+  "fuel_mix": "at the origin, from reported fuel: electric (>= 20% of active buses battery-electric), CNG (>= 50% of CO2), diesel (>= 80% from diesel, biodiesel, renewable diesel), gasoline (>= 50% from gasoline/LPG), else mixed",
+  "target_year": "each of 2023, 2024, 2025",
+  "mbta": "NTD ID 10003 worked example: history vs forecast"
+ },
+ "targets": {
+  "status": "proposed; to be agreed with the supervisor",
+  "T1_primary": {
+   "metric": "cMAPE",
+   "horizon": 1,
+   "scope": "test windows (targets 2023–2025)",
+   "vs": "best_baseline",
+   "minimum": -0.05,
+   "stretch": -0.1
+  },
+  "T2": {
+   "metric": "cMAPE",
+   "horizon": 2,
+   "scope": "test windows (targets 2023–2025)",
+   "vs": "best_baseline",
+   "minimum": -0.05,
+   "stretch": -0.1
+  },
+  "T3": {
+   "metric": "coverage_80",
+   "horizon": 1,
+   "scope": "test windows",
+   "minimum": [
+    0.75,
+    0.85
+   ],
+   "stretch": [
+    0.78,
+    0.82
+   ],
+   "also_reported": "horizon 2"
+  },
+  "T4": {
+   "metric": "cMAPE",
+   "horizon": 3,
+   "scope": "test windows",
+   "rule": "a 3-year forecast is shown in the platform only if it beats N0 and N1 under the significance rule"
+  },
+  "T5": {
+   "metric": "all",
+   "scope": "every size class and fuel-mix group, horizon 1",
+   "minimum": "reported; no size class worse than N0 without explanation",
+   "stretch": "model beats N0 in every size class and fuel-mix group with >= 30 rows"
+  },
+  "T6": {
+   "metric": "total_error",
+   "horizon": 1,
+   "scope": "test windows",
+   "minimum": "reported",
+   "stretch": "|total_error| no larger than N0's"
+  }
+ },
+ "decision_rules": [
+  "A target is met only if the point estimate reaches it AND the bootstrap rule shows the improvement is real.",
+  "If T1 fails, the platform shows the best baseline as the 1-2 year outlook, labelled as a simple projection, and the result is reported honestly.",
+  "The 80% range is shown to users only if its coverage on the practice windows (non-COVID targets) is 75-85%.",
+  "Results are reported with every metric above, by group, also when targets are missed.",
+  "If the panel is rebuilt and its fingerprint changes, the spec is not edited: a new spec version is written and the reason documented."
+ ],
+ "panel_fingerprint": "4c3835c9d2dbbef26ff996b01a9f39dfd3b5839fca8760e06354bfae4e0a7a1d",
+ "practice_reference": {
+  "1": {
+   "rows": 1129,
+   "target_years": [
+    2018,
+    2019,
+    2022
+   ],
+   "N0": 0.0854,
+   "N1": 0.1138,
+   "N2": 0.1121
+  },
+  "2": {
+   "rows": 732,
+   "target_years": [
+    2019,
+    2022
+   ],
+   "N0": 0.1266,
+   "N1": 0.1712,
+   "N2": 0.1695
+  },
+  "3": {
+   "rows": 368,
+   "target_years": [
+    2022
+   ],
+   "N0": 0.255,
+   "N1": 0.297,
+   "N2": 0.2882
+  }
+ },
+ "sha256": "7dc20f80c222250bf6fbd55b11d01c80cc174d26174a864e5bdc5072c14ee5df"
+}
