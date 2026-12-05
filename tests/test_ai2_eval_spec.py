@@ -70,3 +70,16 @@ def test_spec_refuses_a_different_panel():
     q = p.copy(); q.loc[q.index[0], "co2_t"] += 1.0
     with pytest.raises(ValueError, match="panel differs"):
         es.load_spec(panel=q)
+
+
+def test_phase51_run_follows_spec_windows():
+    from src.ai2 import baselines as b51
+    rows = [dict(ntd_id=a, report_year=y, co2_t=1000.0 + 10 * y + k) for k, a in enumerate("xy") for y in range(2015, 2026)]
+    p = _panel(rows)
+    spec = {"windows": {"practice": {"1": [2017, 2018]}, "test": {"1": [2022, 2024]}}}
+    f = b51.run(spec, p)
+    assert sorted(f.loc[f.part == "test", "target_year"].unique()) == [2023, 2025]
+    assert f.loc[f.part == "practice", "target_year"].max() <= 2022
+    sc = b51.score_table(f)
+    assert set(sc.loc[sc.part == "test", "scope"]) == {"all"}            # test targets are never COVID years
+    assert sc.loc[(sc.part == "test") & (sc.method == "N1"), "cMAPE"].item() < 1e-9   # a perfect line is forecast exactly

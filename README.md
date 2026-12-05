@@ -9,6 +9,8 @@ Data: National Transit Database (Fuel and Energy 2015–2025, Revenue Vehicle In
 ```bash
 python -m src.ntd.io        # Phase 4.0: harmonised NTD tables -> data/interim/ntd/*.parquet
 python -m src.ntd.panel     # Phase 4.1: agency-year panel     -> data/interim/ai2_phase4_1/
+python -m src.ai2.eval_spec  # Phase 5.0: frozen success criteria -> src/ai2/eval_spec.json
+python -m src.ai2.baselines  # Phase 5.1: baselines N0/N1/N2     -> data/interim/ai2_phase5_1/
 python -m pytest tests/
 ```
 
@@ -19,4 +21,5 @@ The panel has one row per bus agency (modes MB + RB) per year. Each row holds:
 - commuter-bus columns
 - cleaning flags (`usable`, `exclusion_reasons`) and series breaks for mergers
 
-Reports: `docs/A2_phase4_0.md` (data inventory, GO) and `docs/A2_phase4_1.md` (panel).
+Reports: `docs/A2_phase4_0.md` (data inventory, GO), `docs/A2_phase4_1.md` (panel),
+`docs/A2_phase5_0_success_criteria.md` (frozen targets) and `docs/A2_phase5_1.md` (baselines).
