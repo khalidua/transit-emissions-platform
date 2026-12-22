@@ -50,4 +50,8 @@ The application design adds operator-provisioned accounts, isolation, durable jo
 
 MassDOT provides the MBTA schedule and observations. This educational example has no agency endorsement. The files stay on the local machine. Follow the [MassDOT developer agreement](https://www.mass.gov/doc/developers-license-agreement-11132009/download). The input script uses the [14 December timetable snapshot](https://cdn.mbtace.com/archive/20261207.zip) and [2024 arrival and departure records](https://www.arcgis.com/sharing/rest/content/items/96c77138c3144906bce93d0257531b6a/data). The service calendar selects 16 December 2026. Check changed digests as new inputs.
 
-The inventory uses [gtfs2emis](https://cran.r-project.org/package=gtfs2emis) and the [published method](https://doi.org/10.1016/j.trd.2023.103757). This branch follows the repository’s existing GNU AGPLv3 license. Third-party tools and data retain their own terms.
+The inventory uses [gtfs2emis](https://cran.r-project.org/package=gtfs2emis) and the [published method](https://doi.org/10.1016/j.trd.2023.103757). Third-party tools and data retain their own terms.
+
+## License and attribution
+
+The platform is available under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution. If you deploy the platform, we welcome a link to [24CSAI](https://github.com/khalidua/transit-emissions-platform) on your About page.
