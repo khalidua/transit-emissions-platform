@@ -12,3 +12,5 @@ All runs stored 380,243 segment keys on 14,693 trips. Submission time includes R
 The route model used 123,126 training intervals. On 41,844 later intervals, the timetable, historical median and model gave mean absolute errors of 108.33, 59.99 and 61.33 seconds. Treat the model as an integration fixture.
 
 The earlier six-column format comparison runs with pyarrow 20.0.0 and duckdb 1.4.3 via python experiments/formats.py. The CSV contract and arithmetic check in import_test.py uses rows.csv and totals.csv beside the script. Run it from a copy beside the private archived 16-case fixture. No raw records are included in Git.
+
+The [December 22 follow-up](round2/README.md) records the MOVES compatibility, mixed-fuel, partitioning and monitored batch investigations. It includes reconstructed reproduction scripts and identifies the limits of the recovered evidence.

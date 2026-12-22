@@ -1,0 +1,6 @@
+Rscript (R) version 4.6.2 (2026-10-29)
+Segments:12000
+Missing speeds:2591
+Partition-dependent replacements:2591
+Fixed-speed consistency: PASS
+Two-pass consistency: PASS
