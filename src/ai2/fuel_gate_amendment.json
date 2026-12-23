@@ -1,0 +1,7 @@
+{
+  "amends": "fuel_gate_spec.json 1.0",
+  "date": "2026-12-23, after the raw logs were downloaded, before any model or baseline was scored on them",
+  "reason": "The log of bus 148 has 1,455,749 GPS rows but no fuel or fuel-level reading, so only buses 149 and 150 can be used.",
+  "change": "unseen_bus: train on one bus and test on the other, in both directions, pooled",
+  "unchanged": "metric, baseline, 10% pass mark, 95% interval rule, inputs, unseen_days test"
+}

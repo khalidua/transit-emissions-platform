@@ -1,0 +1,15 @@
+{
+  "name": "AI 2 replacement, idea 1: real-world fuel go/no-go",
+  "version": "1.0",
+  "agreed": "2026-12-23, before the raw logs were downloaded or modelled",
+  "metric": "sum |predicted - recorded fuel| / sum recorded fuel, over driving stretches of about 12 km",
+  "baseline": "speed curve: fuel per km by expected-speed bin, fitted on the training part, given the same expected time as the model",
+  "tests": {
+    "unseen_days": "whole calendar days held out",
+    "unseen_bus": "train on two buses, test on the third, each bus in turn"
+  },
+  "pass": "in BOTH tests: error at least 10% lower than the baseline AND the whole 95% interval below 0 (bootstrap over bus-days)",
+  "allowed_inputs": "distance, expected time (from training data only), hills, road type, hour, day type",
+  "forbidden_inputs": "actual driving time or speed of the scored stretch, fuel readings, fuel level, bus ID, date",
+  "if_fail": "stop, record the result, consider idea 3 (passenger-adjusted emissions)"
+}
