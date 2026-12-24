@@ -4,6 +4,7 @@ venv/
 docs/*
 !docs/A1_*.md
 !docs/A2_*.md
+!docs/A3_*.md
 !docs/ai1_*_explained.md
 !docs/figures/
 docs/figures/impact_*
