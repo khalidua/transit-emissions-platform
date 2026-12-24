@@ -1,0 +1,9 @@
+{
+  "amends": "pilot_spec.json version 1.0",
+  "written": "2026-12-24, AFTER the first results were seen",
+  "change": "A run of 14 or more days in a row without any bus counts as not covered by the timetable. Those days get the average service of their weekday, like any other uncovered day.",
+  "why": "Mobile and Anchorage keep the calendar open after the real timetable ends and cancel every day in calendar_dates (Mobile 15 weeks from 5 Jan 2026, Anchorage 9 weeks from 27 Oct 2025). Version 1.0 counted them as days without service, so scheduled miles came out too low.",
+  "found_by": "scheduled miles were 16% (Mobile) and 24% (Anchorage) below reported revenue miles",
+  "effect": "only Mobile and Anchorage change; no pass mark changes",
+  "first_run": "data/interim/ai3_step2/pilot_results_run1_before_amendment.csv"
+}

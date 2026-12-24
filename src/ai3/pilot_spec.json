@@ -1,0 +1,43 @@
+{
+  "name": "AI 3 step 2: gtfs2emis pilot against reported fuel",
+  "version": "1.0",
+  "written": "2026-12-24, before any pilot timetable was downloaded or any gtfs2emis run was made. Reported CO2 and miles were already visible.",
+  "question": "How far is gtfs2emis from CO2 based on reported fuel, and does the gap differ between agencies?",
+  "report_year": 2025,
+  "period": "the agency's own fiscal year (NTD fy_end_date), not the calendar year",
+  "agencies": {
+    "70014": {"name": "Topeka", "fuel": "D", "capture": "20250406102814", "url": "https://gtfs.remix.com/topeka_metro_ks_us.zip"},
+    "40043": {"name": "Mobile", "fuel": "D", "capture": "20250615230603", "url": "https://realtimemobile.availtec.com/infopoint/gtfs-zip.ashx"},
+    "30007": {"name": "Roanoke", "fuel": "D", "capture": "20250406104244", "url": "https://vmgoapp.com/gtfs"},
+    "00012": {"name": "Anchorage", "fuel": "D", "capture": "20250601125203", "url": "http://gtfs.muni.org/People_Mover.gtfs.zip"},
+    "30054": {"name": "Centre Area", "fuel": "CNG", "capture": "20250406100847", "url": "https://catabus.com/wp-content/uploads/google_transit.zip"}
+  },
+  "separate": "MBTA (10003) is run later and reported on its own: gtfs2emis has no US hybrid bus",
+  "gtfs2emis": {
+    "version": "0.2.0",
+    "transport_model": "package defaults: speeds kept within 2-80 km/h, 100 m spatial resolution",
+    "emission_model": "ef_usa_moves, CO2, hot exhaust, reference year 2020",
+    "fleet": "NTD vehicle inventory for bus modes MB, RB, CB; share of each model year = share of active buses",
+    "model_years_after_2020": "treated as 2020, the newest in the 2020 factors",
+    "all_bus_types": "MOVES transit bus, including cutaways and coaches"
+  },
+  "scaling_to_a_year": {
+    "method": "run every distinct bus trip once and weight it by the number of days it runs in the fiscal year",
+    "weights": "within the timetable's own dates, use its calendar and exceptions. For fiscal-year days outside them, use the average service of that day of the week inside them, leaving out the six holidays",
+    "holidays_outside_the_timetable": "New Year's Day, Memorial Day, 4 July, Labor Day, Thanksgiving, Christmas: counted as an average Sunday"
+  },
+  "real_value": "co2_t from the AI 2 agency-year panel (reported fuel x EPA factor)",
+  "gap": "reported CO2 / gtfs2emis CO2. Above 1 means gtfs2emis is too low",
+  "split_of_the_gap": {
+    "timetable_match": "reported revenue miles / scheduled miles",
+    "empty_driving": "reported fuel miles / reported revenue miles",
+    "co2_per_mile": "reported CO2 per fuel mile / gtfs2emis CO2 per scheduled mile",
+    "note": "the three factors multiply to the gap. Reported miles only explain the gap and are never a model input"
+  },
+  "go": {
+    "runs": "at least 4 of the 5 agencies finish, each in under 60 minutes on this laptop",
+    "timetable_match": "at least 4 of the 5 have reported revenue miles within 15% of scheduled miles"
+  },
+  "room_for_ml": "Correct each agency with the geometric mean gap of the other four. If the mean absolute error left is 5% or less, one fixed number looks enough. Five agencies can only hint at this, not prove it.",
+  "extra_checks_not_part_of_the_verdict": ["fleet shares by miles driven instead of active buses"]
+}
