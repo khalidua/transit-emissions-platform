@@ -1,0 +1,18 @@
+{
+  "name": "AI 2 replacement, idea 3: riders per route go/no-go",
+  "version": "1.0",
+  "agreed": "2026-12-23, after the Boston data check, before the other cities' data were downloaded and before any ML model was trained",
+  "cities": ["Boston", "New York", "Chicago", "Pittsburgh", "Everett WA", "Central Maryland"],
+  "target": "bus riders per route in one month (or season), regular bus routes in both the counts and the timetable",
+  "test": "train on five cities, test on the sixth, each city in turn; predictions are scaled to the test city's known total riders",
+  "metric": "per city: sum |predicted - counted| / sum counted. Overall: plain average of the six city errors, so New York does not dominate",
+  "baseline": "the best simple log-linear formula, chosen inside the training cities, offered the SAME inputs as the model (hours, trips, speed, route length, people, jobs, cars near stops)",
+  "pass": [
+    "overall error at least 10% lower than the baseline",
+    "whole 95% interval of that change below 0 (bootstrap over routes inside each city)",
+    "lower error than the baseline in at least 4 of the 6 cities"
+  ],
+  "forbidden_inputs": "rider counts of the test city other than its total, city name",
+  "not_covered": "passenger-km can only be checked in Boston and is reported separately",
+  "if_fail": "stop and record the result"
+}
