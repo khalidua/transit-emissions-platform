@@ -1,0 +1,9 @@
+{
+  "amends": "passenger_gate_spec.json 1.0",
+  "date": "2026-12-23, before any formula or model was scored on the six cities",
+  "changes": [
+    "New York uses November 2026 for riders and timetable instead of April 2025: the archive served the 2025 timetables at 3 KB/s, and MTA's own server only offers the current one",
+    "New York riders are the average of complete days per day type (16 weekdays, 4 Saturdays, 5 Sundays) times the days in the month: the source has zero riders city-wide on 9, 10, 11 and 27 November, and Thanksgiving (26 November) is left out as a holiday"
+  ],
+  "unchanged": "metric, baseline, pass mark, inputs"
+}
