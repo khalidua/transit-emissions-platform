@@ -27,7 +27,7 @@ INFO = ROOT / "data/raw/ntd_agency_info/agency_info_2025.csv"
 RVI = ROOT / "data/interim/ntd/vehicle_inventory.parquet"
 PANEL = ROOT / "data/interim/ai2_phase4_1/agency_year_panel.parquet"
 BUS_MODES = ("MB", "RB", "CB")
-NEWEST_MODEL_YEAR = 2020
+OLDEST_MODEL_YEAR, NEWEST_MODEL_YEAR = 1992, 2020   # in the 2020 factors, for both diesel and CNG
 EMPTY_RUN = 14   # pilot_amendment.json
 KM_PER_MILE = 1.609344
 DOW = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
@@ -116,7 +116,7 @@ def is_bus(route_type: str) -> bool:
 def fleet(inventory: pl.DataFrame, weight: str = "active_fleet") -> pl.DataFrame:
     """Model-year shares in the form gtfs2emis expects."""
     f = (inventory.filter(pl.col("manufacture_year").is_not_null() & (pl.col(weight).fill_null(0) > 0))
-         .with_columns(pl.col("manufacture_year").cast(pl.Int64).clip(upper_bound=NEWEST_MODEL_YEAR).alias("model_year"))
+         .with_columns(pl.col("manufacture_year").cast(pl.Int64).clip(OLDEST_MODEL_YEAR, NEWEST_MODEL_YEAR).alias("model_year"))
          .group_by("model_year").agg(pl.col(weight).sum().alias("n")).sort("model_year"))
     return f.with_columns((pl.col("n") / pl.col("n").sum()).alias("share"))
 
@@ -143,9 +143,10 @@ def download() -> None:
         time.sleep(1)
 
 
-def prepare(ntd: str) -> None:
-    a = SPEC["agencies"][ntd]
-    z = zipfile.ZipFile(GTFS / f"{ntd}_{a['capture']}.zip")
+def prepare(ntd: str, a: dict | None = None, gtfs: Path = GTFS, out: Path = OUT) -> dict:
+    a = a or SPEC["agencies"][ntd]
+    path = gtfs / f"{ntd}_{a['capture']}.zip"
+    z = zipfile.ZipFile(path)
     cal = read(z, "calendar.txt", ("service_id", "start_date", "end_date", *DOW))
     exc = read(z, "calendar_dates.txt", ("service_id", "date", "exception_type"))
     routes = read(z, "routes.txt", ("route_id", "route_type"))
@@ -157,13 +158,13 @@ def prepare(ntd: str) -> None:
     active = covered(only(services_by_day(cal, exc), set(bus["service_id"])))
     days = service_days(active, year)
     bus = bus.with_columns(pl.col("service_id").replace_strict(days, default=0.0, return_dtype=pl.Float64).alias("days")).filter(pl.col("days") > 0)
-    d = OUT / ntd
+    d = out / ntd
     d.mkdir(parents=True, exist_ok=True)
     bus.select("trip_id", "route_id", "service_id", "shape_id", "days").write_csv(d / "trips.csv")
     inv = pl.read_parquet(RVI).filter((pl.col("ntd_id") == ntd) & (pl.col("report_year") == SPEC["report_year"]) & pl.col("mode").is_in(BUS_MODES))
     fleet(inv).write_csv(d / "fleet.csv")
     fleet(inv, "miles_period").write_csv(d / "fleet_by_miles.csv")
-    info = {"ntd_id": ntd, "name": a["name"], "fuel": a["fuel"], "zip": str(GTFS / f"{ntd}_{a['capture']}.zip"), "fiscal_year": [str(year[0]), str(year[-1])],
+    info = {"ntd_id": ntd, "name": a["name"], "fuel": a["fuel"], "zip": str(path), "fiscal_year": [str(year[0]), str(year[-1])],
             "timetable_dates": [str(min(active)), str(max(active))],
             "fiscal_days_covered": sum(x in active for x in year), "fiscal_days": len(year),
             "bus_trips": bus.height, "trips_without_shape": bus.filter(pl.col("shape_id").is_null()).height,
@@ -171,6 +172,7 @@ def prepare(ntd: str) -> None:
             "trips_per_year": bus["days"].sum()}
     (d / "prepare.json").write_text(json.dumps(info, indent=1))
     print(json.dumps(info))
+    return info
 
 
 def report() -> pl.DataFrame:

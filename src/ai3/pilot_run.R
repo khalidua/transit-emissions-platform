@@ -1,10 +1,11 @@
 # gtfs2emis for one pilot agency: every distinct bus trip once, weighted by the days it runs in the fiscal year.
-#   Rscript src/ai3/pilot_run.R <ntd_id>     (after: python -m src.ai3.pilot prepare <ntd_id>)
+#   Rscript src/ai3/pilot_run.R <ntd_id> [output folder]     (after: python -m src.ai3.pilot prepare <ntd_id>)
 suppressMessages({library(gtfs2emis); library(gtfstools); library(data.table); library(jsonlite)})
 setDTthreads(1)
 stopifnot(packageVersion("gtfs2emis") == "0.2.0")
-ntd <- commandArgs(TRUE)[1]
-dir <- file.path("data/interim/ai3_step2", ntd)
+args <- commandArgs(TRUE)
+ntd <- args[1]
+dir <- file.path(if (length(args) > 1) args[2] else "data/interim/ai3_step2", ntd)
 info <- fromJSON(file.path(dir, "prepare.json"))
 trips <- fread(file.path(dir, "trips.csv"), colClasses = list(character = c("trip_id", "route_id", "service_id", "shape_id")))
 t0 <- Sys.time()

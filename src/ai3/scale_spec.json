@@ -1,0 +1,38 @@
+{
+  "name": "AI 3 step 3: is one correction per fuel type enough, or is there room for ML?",
+  "version": "1.0",
+  "written": "2026-12-24, before any new timetable was downloaded. The five pilot results were known.",
+  "report_year": 2025,
+  "agencies": {
+    "usable": "usable in the AI 2 agency-year panel for report year 2025",
+    "timetable": "exactly one feed with an archived copy inside the agency's fiscal year, and no other agency linked to that feed",
+    "fuel": "at least 95% of fuel gallons are diesel (with biodiesel and other liquid fuel) or at least 95% are CNG",
+    "fleet": "at most 5% hybrid and at most 5% battery-electric buses, because gtfs2emis has no US factor for them",
+    "copy": "the archived copy closest to the middle of the fiscal year",
+    "pilot": "the five pilot agencies meet these rules and are included"
+  },
+  "method": "as in pilot_spec.json with pilot_amendment.json. Model years before the oldest factor are treated as the oldest",
+  "left_out_with_a_reason": {
+    "file": "download fails, or the file cannot be read",
+    "dates": "fewer than 28 fiscal-year days covered, or a weekday without any ordinary day",
+    "shapes": "more than 2% of yearly bus trips have no shape or are lost by gtfs2emis",
+    "frequencies": "service defined by headways in frequencies.txt",
+    "time": "more than 60 minutes or more than 3 GB of memory"
+  },
+  "main_set": "agencies whose reported revenue miles are within 15% of scheduled miles. Results for all agencies are also shown",
+  "metric": "mean over agencies of |estimate - reported CO2| / reported CO2",
+  "methods": {
+    "A_alone": "gtfs2emis",
+    "B_one_number": "times the geometric mean gap of all other agencies",
+    "C_per_fuel": "times the geometric mean gap of the other agencies with the same fuel. This is the baseline to beat",
+    "D_signal": "ridge regression (penalty 1 on standardised inputs) of log gap, leaving one agency out. Inputs: fuel, average timetable speed, average bus age, average bus length, log of active buses, heating and cooling degree days (base 18 C) in the fiscal year"
+  },
+  "never_inputs": "reported fuel and reported miles",
+  "verdict": {
+    "build_ml": "D has at least 10% lower error than C and the whole 95% interval is below 0 (bootstrap over agencies)",
+    "simple_correction": "D is less than 10% better than C: use C and publish its accuracy",
+    "unclear": "D is at least 10% better but the interval includes 0: add agencies before deciding"
+  },
+  "for_context": "year-to-year change in reported CO2 per mile for the same agencies, which shows how noisy the reported value is",
+  "kept_for_later": "the other fiscal 2025 agencies (mixed fleets, hybrids, electric, several feeds) are not looked at here, so a later model can be tested on them"
+}
