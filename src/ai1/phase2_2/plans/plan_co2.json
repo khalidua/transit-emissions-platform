@@ -1,0 +1,36 @@
+{
+ "written": "2026-12-25, before any emission was calculated for these methods",
+ "question": "Whose travel times give CO2 closest to the CO2 from real observed times?",
+ "engine": "gtfs2emis 0.2.0 emission factors (ef_usa_moves, reference year 2020, hot exhaust), MBTA fleet from the NTD 2024 vehicle inventory, hybrids counted as diesel. Speeds kept within 2-80 km/h as transport_model() does.",
+ "step_left_out": "transport_model() is not run. Each checkpoint-to-checkpoint interval gets one speed (distance / time), the fix already chosen for the platform. The factor lookup is checked against emission_model() itself.",
+ "truth": "the same trips with their observed times",
+ "data": "2024 only. With history: Oct-Dec 2024 sample, data 0 and 90 days old. No history: 29 held-out routes, Jul-Dec 2024.",
+ "methods_history": [
+  "TT",
+  "R28med",
+  "R28mean",
+  "CORR",
+  "CORRxG",
+  "MEAN"
+ ],
+ "methods_no_history": [
+  "TT",
+  "B2mean",
+  "NH",
+  "NH_MEAN_S"
+ ],
+ "measures": {
+  "network": "signed error of total CO2",
+  "total": "sum |error| over route x day type x hour x month cells / total",
+  "where": "sum |error| over segment x day type x hour cells / total"
+ },
+ "pollutants": [
+  "CO2",
+  "NOx",
+  "PM25"
+ ],
+ "main_pollutant": "CO2",
+ "better_means": "lower error and a 95% interval (resampling routes) entirely below 0",
+ "extra": "ORACLE = the true average time of each segment x day type x hour cell: the best any method that predicts one time per cell can do",
+ "fleet_note": "255 over-the-road coaches without a build year, 6 gasoline and 5 electric buses are left out (noted before any emission was calculated)."
+}

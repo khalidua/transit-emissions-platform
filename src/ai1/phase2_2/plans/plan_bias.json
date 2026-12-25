@@ -1,0 +1,14 @@
+{
+ "written": "2026-12-25, before any candidate below was fitted",
+ "question": "AI 1 (CORR) predicts trips too fast on average. Which version gives the right AVERAGE time, which is what total CO2 needs?",
+ "data": "Models fit on Jan 2022 - Jun 2024. Candidates compared on Jul - Dec 2024 only. No 2025 row is read.",
+ "ages_days": [0, 90],
+ "candidates": {
+  "TT": "timetable", "R28med": "rolling 28-day median", "R28mean": "rolling 28-day MEAN (simple method; fallback R28med)",
+  "CORR": "current AI 1", "CORRxC": "CORR x one constant", "CORRxG": "CORR x constant per last-segment flag and hour band", "CORRxS": "CORR x constant per segment (shrunk, 200 trips)",
+  "MEAN": "R28med + LightGBM with squared error, which predicts the average"},
+ "calibration": "Constants are cross-fitted: fitted on Jul-Sep and applied to Oct-Dec, and the reverse. They are never scored on the months they were fitted on.",
+ "metrics": {"primary": "total-time error: sum over route x day type x hour x month cells of |sum predicted - sum actual| / sum actual",
+             "secondary": "bias (s), bias as % of mean time, RMSE, MAE; the same primary metric for segment x day type x hour cells"},
+ "choice": "Lowest primary metric averaged over the two ages, among candidates with |bias| <= 2% of mean time at both ages. If a simpler candidate (order: R28mean, CORRxC, CORRxG, CORRxS, MEAN) is within 2% (relative) of the best, take the simpler one."
+}

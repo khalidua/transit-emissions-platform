@@ -5,7 +5,7 @@
 **Author:** Omar Hazem
 **Date:** 25 Dec 2026
 **Follows:** `docs/A1_phase2_1_can_ai1_beat_the_median.md` and `docs/A1_experiment_results.md`
-**Code and outputs (local, gitignored):** `data/interim/ai1_phase2_2/`
+**Code:** `src/ai1/phase2_2/`, tests in `tests/test_ai1_phase2_2.py` · **Outputs (local, gitignored):** `data/interim/ai1_phase2_2/`
 
 ---
 
@@ -214,23 +214,28 @@ With no history, AI 1 is better than the timetable per road segment on 27 of the
 1. Connect the models to the platform: average-time models for emissions, one speed per interval, and the 26% of
    intervals with no history filled by the no-history model.
 2. Confirm the average-time versions once on 2026 MBTA data.
-3. Move the scripts from `data/interim/ai1_phase2_2/` into `src/ai1/`, with tests.
 
 ---
 
 ## 9. Files
 
-All in `data/interim/ai1_phase2_2/`.
+**Code, in `src/ai1/phase2_2/`** (commands in the README):
 
 | File | Content |
 |---|---|
-| `plan.json`, `selection.json` | Rules and locked choices for the 2025 test |
+| `plans/` | The rules written before each test, and the locked choices with model hashes (`selection_2025_test.json`) |
 | `prep.py`, `matrix.py`, `train.py`, `freeze.py`, `score.py`, `report.py` | Part 1, in this order |
-| `report.txt`, `test_summary.csv`, `test_groups_age0.csv` | Part 1 results |
-| `plan_bias*.json`, `train_mean.py`, `bias_fair.py`, `bias_nohist.py` | Part 2 |
-| `plan_co2.json`, `co2_ef.R`, `co2_test.py`, `co2_extra.py` | Part 3 |
-| `co2_report.txt`, `co2_extra.txt` | Part 3 results |
+| `average_time.py` | Part 2: average-time models and their comparison |
+| `co2.py`, `co2_factors.R` | Part 3: emissions with gtfs2emis |
+
+**Outputs, in `data/interim/ai1_phase2_2/`** (local):
+
+| File | Content |
+|---|---|
+| `test_summary.csv`, `test_groups_age0.csv` | Part 1 results |
+| `bias_fair.csv`, `bias_nohistory.csv` | Part 2 results. `bias_validation.csv` is the first, unfair comparison; its script is not in the package |
+| `co2_results.csv`, `co2_comparisons.csv`, `co2_extra.csv` | Part 3 results |
 | `models/`, `models_mean/` | Saved models: typical time and average time |
 
-The comparison with the rolling median in Section 5.3 (`co2_extra.py`) was added after the first CO₂ results, because
-the rolling median was a stronger simple method there than the planned rolling average.
+The comparison with the rolling median in Section 5.3 was added after the first CO₂ results, because the rolling median was
+a stronger simple method there than the planned rolling average.

@@ -1,0 +1,25 @@
+{
+ "written": "2026-12-25, before any 2025 row was scored by these models",
+ "question": "Does the Phase 2.1 history result (5 development routes) hold on all non-held-out routes? Formal check of targets T1-T4 and T6 of src/ai1/eval_spec.json v1.0.",
+ "code_base": "pipeline_1 commit 22e4405 (src/ai1)",
+ "scope": "All routes except the 29 held-out routes and the 2025-only routes 712/713. Rows without a GTFS route id are left out, as in Phase 2.1.",
+ "split": "train 2022-01 to 2024-06, validation 2024-07 to 2024-12, test 2025 (frozen spec)",
+ "samples": {"train": 0.20, "validation": 0.25, "early_stopping_rows": 1000000, "test": "all rows", "seed": 7},
+ "data_ages_days": [0, 7, 30, 90, 180],
+ "methods": {
+  "R28med": "rolling 28-day median, segment x day type x hour, days [d-L-28, d-L); fallback B1_time",
+  "AI1": "direct LightGBM median",
+  "CORR": "R28med + LightGBM median of (actual - R28med)",
+  "BLEND": "w*AI1 + (1-w)*R28med, w from 0 to 1 in steps of 0.1, chosen on validation"
+ },
+ "selection": "Per data age, the method with the lowest validation MAE. All ages are selected before the test is opened. The test is scored once.",
+ "formal_targets": "T1, T2, T3 use the method selected at data age 0. T4 uses the correction model's 10th and 90th percentile models at age 0. T6 uses the method selected at age 0.",
+ "strongest_simple_method": "the lowest TEST error among R28med, R365med and B1_time (strict against the model)",
+ "headline_reported_twice": "all routes in scope, and without the 5 PoC routes",
+ "changes_from_phase_2_1": [
+  "Training sample is 8.8M rows instead of 2M, because there are 2,151 segments instead of about 160.",
+  "Weather inputs are left out of AI1 as well as CORR: they are unknown when planning and Phase 1.2 found about zero effect.",
+  "Hyperparameters are unchanged (src/ai1/poc.py PARAMS). No tuning."
+ ],
+ "known_weakness": "The 2025 results of the 5 PoC routes were seen before. The other routes' 2025 history-model results were not."
+}

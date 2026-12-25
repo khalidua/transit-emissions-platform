@@ -1,0 +1,10 @@
+{
+ "written": "2026-12-25, before this comparison was run",
+ "question": "On routes with no history, which method gives the right average time?",
+ "data": "Fit on Jan 2022 - Jun 2024, non-held-out routes. Scored on the 29 held-out routes, Jul-Dec 2024. No 2025 row is read.",
+ "candidates": {"TT": "timetable", "TTxG": "timetable x constant per last-segment flag and hour band", "B2": "generic lookup, median ratio (current)", "B2mean": "same lookup, ratio of sums (average)",
+  "NH": "current no-history AI 1 (median)", "NHxG": "NH x constant per last-segment flag and hour band", "NH_MEAN": "LightGBM squared error on the time", "NH_MEAN_S": "timetable + LightGBM squared error on (actual - timetable)"},
+ "constants": "Fitted on the training rows only.",
+ "primary": "total-time error over route x day type x hour x month cells, as in plan_bias.json",
+ "choice": "Lowest primary among |bias| <= 2% of mean time; a simpler candidate within 2% (relative) wins. Order: TT, TTxG, B2mean, NHxG, NH_MEAN_S, NH_MEAN. Intervals resample routes, because the question is about new routes."
+}

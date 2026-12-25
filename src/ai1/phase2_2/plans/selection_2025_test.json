@@ -1,0 +1,80 @@
+{
+ "plan_sha256": "ab984795b8caaf2f7314a4db4d033581f62ca71bda63cfe9f1b3369dd1e90bb2",
+ "ages": {
+  "0": {
+   "chosen": "CORR",
+   "blend_w": 0.6,
+   "validation_mae": {
+    "R28med": 59.022891998291016,
+    "AI1": 58.266997856331685,
+    "CORR": 57.5856114800788,
+    "BLEND": 57.9142336700609
+   },
+   "B1_time": 81.33062744140625,
+   "B0": 94.74919128417969
+  },
+  "7": {
+   "chosen": "CORR",
+   "blend_w": 0.6,
+   "validation_mae": {
+    "R28med": 60.089195251464844,
+    "AI1": 59.252863440907724,
+    "CORR": 58.55279604807289,
+    "BLEND": 58.86027356063223
+   },
+   "B1_time": 81.33062744140625,
+   "B0": 94.74919128417969
+  },
+  "30": {
+   "chosen": "CORR",
+   "blend_w": 0.7,
+   "validation_mae": {
+    "R28med": 63.08607864379883,
+    "AI1": 61.33116753946729,
+    "CORR": 60.62819155305495,
+    "BLEND": 61.003848251644584
+   },
+   "B1_time": 81.33062744140625,
+   "B0": 94.74919128417969
+  },
+  "90": {
+   "chosen": "CORR",
+   "blend_w": 0.9,
+   "validation_mae": {
+    "R28med": 71.64024353027344,
+    "AI1": 66.76410460117786,
+    "CORR": 66.00064183505697,
+    "BLEND": 66.75108006021219
+   },
+   "B1_time": 81.33062744140625,
+   "B0": 94.74919128417969
+  },
+  "180": {
+   "chosen": "CORR",
+   "blend_w": 1.0,
+   "validation_mae": {
+    "R28med": 81.82887268066406,
+    "AI1": 72.39784395870363,
+    "CORR": 71.93736935388809,
+    "BLEND": 72.39784395870363
+   },
+   "B1_time": 81.33062744140625,
+   "B0": 94.74919128417969
+  }
+ },
+ "validation_coverage_p10_p90": 0.7926603501946785,
+ "models": {
+  "lag0_AI1.txt": "0b283edf802cc6a91caa384ad74876008ed0d10f208d55650b14adce4c3f9747",
+  "lag0_CORR.txt": "80592097b8eede05961a2685a677508520ab1f5382fe3f5278bfd01831c29d84",
+  "lag0_CORR_p10.txt": "f56b8bbb80b643d6ea4210689cc77e19dd809116e6ae040268f8a66b2b17e8ac",
+  "lag0_CORR_p90.txt": "2b476124df97c6f8e3c3d415af090b2acf13d82fb6b7500ffa22b419edce7918",
+  "lag180_AI1.txt": "58e235d04f5fea73f1c8c56bb7f96ef9732c2b82f7aee56fdf530985c59de4f7",
+  "lag180_CORR.txt": "5cefb9d256b77517c91e8db404516157ceb78ab9b244be7ef83bbdfb22f1e628",
+  "lag30_AI1.txt": "6678c6ae26cf370cd274d53b5a3b110cbd925afaceb4c0d2594e10e78df27676",
+  "lag30_CORR.txt": "3e311ecd714290603120d9a28fc41496248917856a5ab0fa9b71a1e9645da39f",
+  "lag7_AI1.txt": "23a0d4181afc6d33b7bc70749397787eec21a2e6eab421f1959534765bc49aeb",
+  "lag7_CORR.txt": "d3cb3c18197fe0f13eb0a81a4d992489f256b382e90f1ea0de7773fd0d4950ad",
+  "lag90_AI1.txt": "9a8bb910b289edf4454758e5819aaa3200f3a882ead24bb62e3517092644d36a",
+  "lag90_CORR.txt": "4e37d2c368ce69a7326a69fbd1edc500e983650461274884e244d99eb60f4def"
+ }
+}

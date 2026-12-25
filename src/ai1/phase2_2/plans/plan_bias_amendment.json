@@ -1,0 +1,7 @@
+{
+ "written": "2026-12-25, AFTER the first comparison (bias_validation.csv, kept)",
+ "reason": "The cross-fitted constants used future months, and at 90 days they used data newer than 90 days. MEAN and R28mean had no such advantage.",
+ "change": "Constants are fitted on Jan-Jun 2024 only and every method is scored on Oct-Dec 2024, so the constants are at least 92 days old at both ages. The simple methods get the same scaling (TTxG, R28meanxG).",
+ "unchanged": "Primary metric, 2% bias limit, 2% simplicity rule. Simplicity order: R28mean, TTxG, R28meanxG, CORRxC, CORRxG, CORRxS, MEAN. Also reported per age, with day-bootstrap intervals.",
+ "still_2024_only": true
+}
