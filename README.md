@@ -22,4 +22,16 @@ The panel has one row per bus agency (modes MB + RB) per year. Each row holds:
 - cleaning flags (`usable`, `exclusion_reasons`) and series breaks for mergers
 
 Reports: `docs/A2_phase4_0.md` (data inventory, GO), `docs/A2_phase4_1.md` (panel),
-`docs/A2_phase5_0_success_criteria.md` (frozen targets) and `docs/A2_phase5_1.md` (baselines).
+`docs/A2_phase5_0_success_criteria.md` (frozen targets), `docs/A2_phase5_1.md` (baselines) and
+`docs/A2_phase5_2.md` to `docs/A2_phase5_3_step2.md` (models). No model was reliably better than "same as last year":
+`docs/A2_research_chapter.md`.
+
+### Replacement ideas
+
+`docs/A2_replacement_ideas.md` lists the candidates. Two were tested against a mark agreed beforehand, and neither is
+recommended:
+
+| Idea | Code | Report |
+|---|---|---|
+| Bus fuel model | `src/ai2/fuel_gate.py` | `docs/A2_fuel_gate_results.md`: passes, but a simple formula does equally well |
+| Riders per route | `src/ai2/passenger_gate.py` | `docs/A2_passenger_gate_results.md`: no-go |
