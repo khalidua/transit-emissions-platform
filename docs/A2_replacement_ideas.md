@@ -6,7 +6,7 @@
 **Status:** Internal note, written before the go/no-go test.
 **Update, 23 Dec 2026:** idea 1 was tested. It passed the agreed mark, but a simple formula does equally well, so it is
 not recommended as the new AI 2. See `docs/A2_fuel_gate_results.md`.
-**Related:** `docs/A2_research_chapter.md` (why the original AI 2 stopped), `docs/AI_models_to_add_on.md` (wider ideas list)
+**Related:** `docs/A2_research_chapter.md` (why the original AI 2 stopped), `docs/new_ideas/AI_models_to_add_on.md` (wider ideas list)
 
 ---
 
@@ -152,7 +152,7 @@ energy cost and 576.7 tonnes of CO₂ per year**.
 **How to test it:** compare the optimiser with trying every option on small cases, and compare its plan with the
 average-fleet assignment on MBTA.
 
-**Relation to earlier ideas:** the fleet transition planner (A3 in `docs/AI_models_to_add_on.md`) decides which buses to
+**Relation to earlier ideas:** the fleet transition planner (A3 in `docs/new_ideas/AI_models_to_add_on.md`) decides which buses to
 **buy**. This idea decides where to **use** them. Both could share the same optimiser.
 
 ---
