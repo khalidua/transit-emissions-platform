@@ -35,3 +35,17 @@ recommended:
 |---|---|---|
 | Bus fuel model | `src/ai2/fuel_gate.py` | `docs/A2_fuel_gate_results.md`: passes, but a simple formula does equally well |
 | Riders per route | `src/ai2/passenger_gate.py` | `docs/A2_passenger_gate_results.md`: no-go |
+
+## AI 3 — gtfs2emis against reported fuel
+
+Compares the CO₂ that gtfs2emis estimates from the timetable with the CO₂ from the fuel each agency reports to NTD. This
+branch builds on `pipeline_2`, because it uses the NTD tables. It needs R with gtfs2emis.
+
+```bash
+python -m src.ai3.coverage links   # step 1, then: live, wayback, report    agencies with fuel and a same-year timetable
+python -m src.ai3.pilot download   # step 2, then: prepare, pilot_run.R, report     pilot with five agencies
+python -m src.ai3.scale select     # step 3, then: download, climate, run, report   51 agencies
+```
+
+Result: one correction for diesel (× 1.33) cuts the average error from 24.0% to 12.3%, natural gas needs none, and a small ML
+model was not better. Report: `docs/A3_step3_results.md`.
