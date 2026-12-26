@@ -1,0 +1,17 @@
+{
+ "written": "2026-12-25, before the corrected data were built",
+ "defect": "All 214 service days from 2024-06-01 to 2024-12-31 are 5 hours ahead of Boston time in MBTA's arrival-departure files. The other 1,247 days of 2022-2025 are correct. Run times are not affected; the hour of day, everything keyed by it and the weather join are.",
+ "found_by": "Matching trips to the GTFS timetable of October 2024 while planning a demo, not by looking at model scores.",
+ "correction": "Subtract 5 hours from scheduled and actual times on those days (src/ai1/mbta.py), rebuild the segment and feature tables, and rerun Phase 2.2 and the no-history test.",
+ "unchanged": [
+  "plan.json, plan_bias*.json and plan_co2.json: samples, seeds, inputs, model settings, selection rules, metrics and comparisons",
+  "split, held-out routes and targets of eval_spec.json"
+ ],
+ "rules": [
+  "Selection is repeated on the corrected validation rows with the same rule and frozen before 2025 is scored.",
+  "2025 is scored once more. This second scoring is a data correction; nothing is changed after seeing it.",
+  "The corrected results replace the old ones whatever they show, and the report lists both.",
+  "Every target T1 to T6 is judged again."
+ ],
+ "no_history": "Rerun of the Phase 2.1 test (target T5) with the same script, samples and choice rule."
+}

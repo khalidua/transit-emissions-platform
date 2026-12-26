@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+from datetime import date
 from pathlib import Path
 
 import polars as pl
@@ -14,6 +15,12 @@ COLUMNS = ["service_date", "route_id", "direction_id", "half_trip_id", "stop_id"
            "time_point_order", "point_type", "scheduled", "actual"]
 DIRECTION = {"Outbound": 0, "Inbound": 1}  # = GTFS direction_id (Phase 1.0, check 3)
 TRIP = ["service_date", "half_trip_id"]
+# In MBTA's files for June to December 2024 every scheduled and actual time is 5 hours ahead of Boston time, also after the
+# November clock change (checked against the GTFS timetables: 95.5% of departures match after the shift, 2% before).
+CLOCK_AHEAD_S = 5 * 3600
+CLOCK_AHEAD_FROM, CLOCK_AHEAD_TO = date(2024, 6, 1), date(2024, 12, 31)
+FULL_DAY_ROWS = 1000          # smaller days (test files, single routes) are not checked
+FIRST_BUS_H = (3.0, 8.0)      # the 0.5% earliest departure of a full service day lies in this range (2022-2025: 4.9 to 5.9)
 
 
 def month_files(root: Path = ARRIVALS_DIR) -> dict[str, Path]:
@@ -24,10 +31,26 @@ def month_files(root: Path = ARRIVALS_DIR) -> dict[str, Path]:
 def seconds_into_service_day(col: str) -> pl.Expr:
     """'1900-01-01 06:05:00.000' (2022) or '1900-01-01T06:05:00Z' (2023+) -> seconds after midnight of the
     service date. Times after midnight are stored on 1900-01-02, so they come out as >= 86,400.
-    The 'Z' is misleading: the times are local Boston time (Phase 1.0, check 3)."""
+    The 'Z' is misleading: the times are local Boston time (Phase 1.0, check 3), except in June to December 2024, see
+    correct_clock()."""
     ts = (pl.col(col).str.replace("T", " ").str.replace("Z", "").str.slice(0, 19)
           .str.strptime(pl.Datetime, "%Y-%m-%d %H:%M:%S", strict=False))
     return (ts - pl.datetime(1900, 1, 1)).dt.total_seconds().cast(pl.Int32)
+
+
+def correct_clock(d: pl.DataFrame) -> pl.DataFrame:
+    """Move the scheduled and actual times of the affected days back to Boston time. Run times do not change."""
+    ahead = pl.when(pl.col("service_date").is_between(CLOCK_AHEAD_FROM, CLOCK_AHEAD_TO)).then(CLOCK_AHEAD_S).otherwise(0)
+    return d.with_columns((pl.col("sched_s", "act_s") - ahead).cast(pl.Int32))
+
+
+def check_clock(d: pl.DataFrame) -> None:
+    """Stop if the first buses of a service day (all routes) leave at an impossible hour: the file's clock is then wrong."""
+    first = d.group_by("service_date").agg(h=pl.col("sched_s").quantile(0.005) / 3600, n=pl.len()).sort("service_date")
+    bad = first.filter((pl.col("n") >= FULL_DAY_ROWS) & ~pl.col("h").is_between(*FIRST_BUS_H))
+    if bad.height:
+        raise ValueError(f"the clock looks shifted on {bad.height} days, first {bad['service_date'][0]}: "
+                         f"earliest departures at {bad['h'][0]:.1f} h")
 
 
 def read_month(path: Path, routes: list[str] | None = None) -> tuple[pl.DataFrame, dict]:
@@ -50,6 +73,9 @@ def read_month(path: Path, routes: list[str] | None = None) -> tuple[pl.DataFram
         + d.filter(pl.col("act_s").is_null() & pl.col("actual").is_not_null()).height
     if bad:
         raise ValueError(f"{path.name}: {bad} time strings failed to parse")
+    d = correct_clock(d)
+    if routes is None:
+        check_clock(d)
     n = d.height
     d = (d.drop("scheduled", "actual")
           .unique(subset=TRIP + ["time_point_order"], keep="first", maintain_order=True)

@@ -1,0 +1,80 @@
+{
+ "plan_sha256": "ab984795b8caaf2f7314a4db4d033581f62ca71bda63cfe9f1b3369dd1e90bb2",
+ "ages": {
+  "0": {
+   "chosen": "CORR",
+   "blend_w": 0.8,
+   "validation_mae": {
+    "R28med": 59.02260971069336,
+    "AI1": 57.17184990935065,
+    "CORR": 56.812161190923135,
+    "BLEND": 56.9987412564854
+   },
+   "B1_time": 63.21977996826172,
+   "B0": 94.74594116210938
+  },
+  "7": {
+   "chosen": "CORR",
+   "blend_w": 0.8,
+   "validation_mae": {
+    "R28med": 60.079322814941406,
+    "AI1": 57.88324744828158,
+    "CORR": 57.56942944061417,
+    "BLEND": 57.70936374947696
+   },
+   "B1_time": 63.21977996826172,
+   "B0": 94.74594116210938
+  },
+  "30": {
+   "chosen": "BLEND",
+   "blend_w": 0.8,
+   "validation_mae": {
+    "R28med": 62.03650665283203,
+    "AI1": 58.620019755747016,
+    "CORR": 58.5617524824185,
+    "BLEND": 58.48899228906044
+   },
+   "B1_time": 63.21977996826172,
+   "B0": 94.74594116210938
+  },
+  "90": {
+   "chosen": "BLEND",
+   "blend_w": 0.9,
+   "validation_mae": {
+    "R28med": 64.34235382080078,
+    "AI1": 59.452792695581245,
+    "CORR": 59.64692951970573,
+    "BLEND": 59.37257775779066
+   },
+   "B1_time": 63.21977996826172,
+   "B0": 94.74594116210938
+  },
+  "180": {
+   "chosen": "BLEND",
+   "blend_w": 0.9,
+   "validation_mae": {
+    "R28med": 64.39505767822266,
+    "AI1": 59.62566218135577,
+    "CORR": 60.0505567241614,
+    "BLEND": 59.58724017164501
+   },
+   "B1_time": 63.21977996826172,
+   "B0": 94.74594116210938
+  }
+ },
+ "validation_coverage_p10_p90": 0.7866207342196576,
+ "models": {
+  "lag0_AI1.txt": "01fcc2a14a0fa6a2b02e2f621cba02ad1016eae0414d81b20c09904ec10c7c3f",
+  "lag0_CORR.txt": "120d240d80acb74cc2d00af23259d459afd1e87b8ec6fa68973d626a86fe5b33",
+  "lag0_CORR_p10.txt": "26f989c6d63cb6ae40ea6be8bf33b4272d2c15c4ece8d30a473f4bfe9977cf7b",
+  "lag0_CORR_p90.txt": "9cfe666ff4e470fa902932973906200a7c2eb922911718db8b4113df99be095e",
+  "lag180_AI1.txt": "5934176807db3e7087d2fb3efb2aafee0490b52d399b528f8b76712c935fcc2f",
+  "lag180_CORR.txt": "c05c07aff5a8bbadae56ceb7d7cb690b598009af2fe44e4e11331059c6554fe3",
+  "lag30_AI1.txt": "5a41e62f27c61b99148046332f6c128ae4f62a8da27d847baef01810dc0594c1",
+  "lag30_CORR.txt": "975ecfd246d54d0d8fb5e6c6dc91894d42cabcdf2d9886323c1ed960e00890a4",
+  "lag7_AI1.txt": "a92d78fac422e7d993582e2f18ac1cb5f29a24b19361e2d1dacfbed45471e676",
+  "lag7_CORR.txt": "ba4d0f27a2a2e1424ff01fe33a5d64844db0a7103e0c6980fd823972178a004f",
+  "lag90_AI1.txt": "b67c84536db5a477047e10e7ea951dfc5839251252857a4da9d6e48e3f417a28",
+  "lag90_CORR.txt": "a177975d85d18ebfbdfc072e87aa3f2b2aabe86a97965c972fc504cd3fc4564b"
+ }
+}

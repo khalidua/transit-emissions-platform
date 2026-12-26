@@ -15,7 +15,7 @@ from src.common.provenance import INTERIM, ROOT
 
 PLANS = Path(__file__).parent / "plans"
 OUT = Path(os.environ.get("AI1_PHASE2_2_OUT", INTERIM / "ai1_phase2_2"))
-FEATURES = ROOT / "data" / "features" / "ai1" / "segments"
+FEATURES = ROOT / "data" / "features" / "ai1" / os.environ.get("AI1_FEATURE_TABLE", "segments")
 PLAN = json.loads((PLANS / "plan.json").read_text())
 LAGS = PLAN["data_ages_days"]
 KEY = ["segment_id", "day_type", "hour"]

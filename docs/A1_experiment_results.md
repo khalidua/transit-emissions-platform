@@ -6,6 +6,11 @@
 **Date:** 22 Dec 2026
 **Full details:** `docs/A1_phase2_1_can_ai1_beat_the_median.md`
 
+> **Correction, 26 Dec 2026.** MBTA's times for June – December 2024 are 5 hours ahead, which was found after this report was
+> written. The numbers below were measured with the wrong hours in those months. **Use the corrected full-network results in
+> `docs/A1_phase2_2_full_network_and_co2.md` (section 1.1) instead.** The no-history result (−30.5% vs the timetable) was
+> repeated and did not change; the gain when planning ahead is smaller than shown here.
+
 ---
 
 ## 1. Summary

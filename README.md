@@ -37,7 +37,7 @@ time, and measures the effect on emissions with gtfs2emis 0.2.0. It needs the Ph
 ```bash
 python -m src.ai1.phase2_2.prep                       # lagged inputs, one route at a time (about 5 min)
 python -m src.ai1.phase2_2.matrix
-python -m src.ai1.phase2_2.train 0 7 30 90 180        # 12 models, about 35 min; split the ages over two processes to save time
+python -m src.ai1.phase2_2.train 0 7 30 90 180        # 12 models, about 1.5 h; split the ages over two processes to save time
 python -m src.ai1.phase2_2.freeze                     # locks the choices before the test
 python -m src.ai1.phase2_2.score 0 1 --validation-check && python -m src.ai1.phase2_2.report --validation-check
 python -m src.ai1.phase2_2.score 0 1 && python -m src.ai1.phase2_2.report
@@ -45,8 +45,13 @@ python -m src.ai1.phase2_2.average_time train 0 90    # then: average_time histo
 python -m src.ai1.phase2_2.co2 fleet && Rscript src/ai1/phase2_2/co2_factors.R && python -m src.ai1.phase2_2.co2 test
 ```
 
+**Clock correction (26 Dec 2026).** MBTA's times for June – December 2024 are 5 hours ahead of Boston time. `src/ai1/mbta.py`
+corrects them and stops the build if a day's clock looks shifted. Segment and feature tables built before this change must
+be rebuilt (Phase 1.1 and 1.2 steps with `--force`), or built next to the old ones with `--name segments_v2`; then set
+`AI1_FEATURE_TABLE=segments_v2`, and `AI1_PHASE2_2_OUT` to a new output folder, for the commands above.
+
 The rules written before each test are in `src/ai1/phase2_2/plans/`, with the locked choices and model hashes in
-`selection_2025_test.json`. A rerun gives the same main models; the average-time models match up to rounding.
+`selection_2025_test_corrected.json` (before the clock correction: `selection_2025_test.json`). A rerun gives the same main models; the average-time models match up to rounding.
 **The 2025 test has been used: do not tune on it.** On a machine with little free RAM, run each step under a cap (see the
 proof of concept below) and keep the output folder on disk, not in a RAM-backed `/tmp`. Report: `docs/A1_phase2_2_full_network_and_co2.md`.
 

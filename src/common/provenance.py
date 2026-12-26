@@ -27,7 +27,7 @@ def write_parquet(df: pl.DataFrame, path: Path, raw_files: list[Path], extra: di
     """Write `df` with the SHA-256 of each raw input (relative to data/raw) in the Parquet metadata."""
     path.parent.mkdir(parents=True, exist_ok=True)
     def key(p):   # raw inputs relative to data/raw; other inputs (an earlier table, a config CSV) relative to the project
-        p = Path(p).resolve()
+        p = Path(p).absolute()          # not resolve(): `data` may be a link to another disk
         return str(p.relative_to(RAW)) if p.is_relative_to(RAW) else str(p.relative_to(ROOT))
     meta = {"raw_files": {key(p): sha256(p) for p in raw_files}}
     if extra:
